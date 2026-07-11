@@ -18,15 +18,15 @@ type Props = {
 const TodoItem = ({ todo , onDelete , isSelected, onToggleSelect}: Props) => {
     return (
         <li className="p-3">
-           <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
+           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <input 
                 type="checkbox" 
                 className="checkbox checkbox-primary checkbox-sm" 
                 checked={isSelected}
                 onChange={() => onToggleSelect(todo.id)}
                 />
-                <span className="text-md font-bold">
+                <span className="text-md font-bold wrap-break-word">
                     <span>{todo.text}</span>
                 </span>
                 <span
@@ -42,7 +42,7 @@ const TodoItem = ({ todo , onDelete , isSelected, onToggleSelect}: Props) => {
             </div>
             <button
             onClick={onDelete}
-            className="btn btn-sm btn-error btn-soft"
+            className="btn btn-sm btn-error btn-soft self-start sm:self-auto"
             >
                 <Trash className="w-4 h-4" />
             </button>

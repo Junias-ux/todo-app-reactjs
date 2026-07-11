@@ -85,93 +85,91 @@ function App() {
       }
 
   return (
-    <div className="flex justify-center">
-      <div className="w-2/3 flex flex-col gap-4 my-15 bg-base-300 p-5 rounded-2x1">
-      <div className="flex gap-4">
-        <input 
-        type="text" 
-        className="input w-full"
-        placeholder="Ajouter une tâche"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-         />
-         <select 
-         className="select w-full"
-          value={priority}
-          onChange={(e) => setPriority(e.target.value as Priority)}
-         >
-          <option value="Urgente">Urgente</option>
-          <option value="Moyenne">Moyenne</option>
-          <option value="Basse">Basse</option>  
-         </select>
-         <button onClick={addTodo} className="btn btn-primary">
-          Ajouter
-         </button>
-      </div>
-      <div className="space-y-2 flex-1 h-fit">
-       <div className="flex items-center justify-between">
-         <div className="flex flex-wrap gap-4">
-          <button
-          className={`btn btn-soft ${filter === 'Tous' ? 'btn-primary' : ''}`}
-          onClick={() => setFilter("Tous")}
-          >
-            Tous ({totalCount})
-          </button>
-          <button
-          className={`btn btn-soft ${filter === 'Urgente' ? 'btn-primary' : ''}`}
-          onClick={() => setFilter("Urgente")}
-          >
-            Urgente ({urgentCount})
-          </button>
-          <button
-          className={`btn btn-soft ${filter === 'Moyenne' ? 'btn-primary' : ''}`}
-          onClick={() => setFilter("Moyenne")}
-          >
-            Moyenne ({mediumCount})
-          </button>
-          <button
-          className={`btn btn-soft ${filter === 'Basse' ? 'btn-primary' : ''}`}
-          onClick={() => setFilter("Basse")}
-          >
-            Basse ({lowCount})
-          </button>
-        </div>
-        <button 
-        onClick={finishSelected}
-        className="btn btn-primary"
-        disabled={selectedTodos.size === 0}
-        >
-            Finir la sélection ({selectedTodos.size})
-        </button>
-       </div>
+    <div className="min-h-screen bg-base-100 px-4 py-6">
+      <div className="mx-auto w-full max-w-4xl rounded-2xl bg-base-300 p-5 shadow-lg">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 md:flex-row">
+            <input
+              type="text"
+              className="input w-full"
+              placeholder="Ajouter une tâche"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+            <select
+              className="select w-full md:w-40"
+              value={priority}
+              onChange={(e) => setPriority(e.target.value as Priority)}
+            >
+              <option value="Urgente">Urgente</option>
+              <option value="Moyenne">Moyenne</option>
+              <option value="Basse">Basse</option>
+            </select>
+            <button onClick={addTodo} className="btn btn-primary w-full md:w-auto">
+              Ajouter
+            </button>
+          </div>
 
-
-
-
-        {filteredTodos.length > 0 ? (
-          <ul className="divide-y divide-primary/20">
-            {filteredTodos.map((todo) => (
-              <li key={todo.id}>
-                <TodoItem 
-                todo={todo}
-                isSelected={selectedTodos.has(todo.id)}
-                onDelete={() => deleteTodo(todo.id)}
-                onToggleSelect={toggleSelectTodo}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div>
-            <div className="flex justify-center items-center flex-col p-5">
-              <div>
-                <Construction strokeWidth={1} className="w-40 h-40 text-primary"/>
+          <div className="space-y-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
+                <button
+                  className={`btn btn-soft ${filter === 'Tous' ? 'btn-primary' : ''}`}
+                  onClick={() => setFilter("Tous")}
+                >
+                  Tous ({totalCount})
+                </button>
+                <button
+                  className={`btn btn-soft ${filter === 'Urgente' ? 'btn-primary' : ''}`}
+                  onClick={() => setFilter("Urgente")}
+                >
+                  Urgente ({urgentCount})
+                </button>
+                <button
+                  className={`btn btn-soft ${filter === 'Moyenne' ? 'btn-primary' : ''}`}
+                  onClick={() => setFilter("Moyenne")}
+                >
+                  Moyenne ({mediumCount})
+                </button>
+                <button
+                  className={`btn btn-soft ${filter === 'Basse' ? 'btn-primary' : ''}`}
+                  onClick={() => setFilter("Basse")}
+                >
+                  Basse ({lowCount})
+                </button>
               </div>
-              <p className="text-sm">Aucune tâche pour ce fitre</p>
+              <button
+                onClick={finishSelected}
+                className="btn btn-primary w-full sm:w-auto"
+                disabled={selectedTodos.size === 0}
+              >
+                Finir la sélection ({selectedTodos.size})
+              </button>
+            </div>
+
+            <div className="rounded-2xl border border-primary/20 bg-base-100 p-3">
+              {filteredTodos.length > 0 ? (
+                <ul className="divide-y divide-primary/20">
+                  {filteredTodos.map((todo) => (
+                    <li key={todo.id}>
+                      <TodoItem
+                        todo={todo}
+                        isSelected={selectedTodos.has(todo.id)}
+                        onDelete={() => deleteTodo(todo.id)}
+                        onToggleSelect={toggleSelectTodo}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-4 p-10 text-center">
+                  <Construction strokeWidth={1} className="w-40 h-40 text-primary" />
+                  <p className="text-sm">Aucune tâche pour ce filtre</p>
+                </div>
+              )}
             </div>
           </div>
-        )}
-      </div>
+        </div>
       </div>
     </div>
   )
